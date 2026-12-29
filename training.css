@@ -1,0 +1,29 @@
+.training-nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+.training-nav a,.training button,.training select,.training input[type=number]{
+  border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text);
+  font:inherit;padding:8px 12px;min-height:40px
+}
+.training-nav a{text-decoration:none;font-size:.88rem}
+.training-nav a[aria-current],.training button.primary{background:#a83218;color:#fff;border-color:#a83218}
+.training button{cursor:pointer}
+.training button:disabled{opacity:.55;cursor:default}
+.training :focus-visible,.training-nav a:focus-visible{outline:2px solid #a83218;outline-offset:3px}
+.training{display:grid;gap:16px;padding-top:24px}
+.training h1,.training h2,.training h3,.training p{margin:0}
+.training p,.training small{line-height:1.55;color:var(--text-dim)}
+.training-panel{background:#fff;border:1px solid var(--border);border-radius:12px;padding:clamp(12px,3vw,24px);display:grid;gap:12px;min-width:0}
+.training-options,.training-actions{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:end}
+.training-options>label{display:grid;gap:5px}
+.training fieldset{margin:0;border:1px solid var(--border);border-radius:8px;padding:10px;min-width:0}
+.training-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px}
+.training-picks label{display:flex;gap:6px;align-items:center;min-height:28px}
+.training-list{display:grid;gap:8px;padding:0;list-style:none;margin:0}
+.training-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:8px}
+.training-row img{width:56px;height:70px;object-fit:contain}
+.training-row>div:first-of-type{flex:1;min-width:140px}
+.training-row .training-actions button{min-height:36px;font-size:.85rem}
+.training-row details{flex-basis:100%}
+.training-row details p{margin-top:5px}
+.training-status{color:#8e301c!important}
+.training input[type=number]{width:100%;max-width:140px}
+.training [hidden],#chipRow[hidden],.search-box[hidden]{display:none}

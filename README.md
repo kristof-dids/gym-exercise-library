@@ -2,7 +2,11 @@
 
 A personal, self-contained exercise reference for gym-floor use: pick a muscle group, see the exercises that hit it, and get a one-line form cue for each one.
 
-- 231 exercises across 12 muscle groups (Chest, Lats, Trapezius, Lower Back, Shoulders, Biceps, Triceps, Abs & Core, Legs, Glutes, Calves, Forearms)
+- 213 exercises across 12 muscle groups (Chest, Lats, Trapezius, Lower Back, Shoulders, Biceps, Triceps, Abs & Core, Legs, Glutes, Calves, Forearms)
+- Max weights are saved on this device and shared across an exercise’s muscle groups. Exercises that use a pair of dumbbells have separate left and right weights.
+- Build and approve a workout by muscle group, time and equipment, or rotate through two full-body sessions per week.
+- Log left and right strength benchmarks using eight controlled reps or measured 1RM. Repeatable differences can inform exercise selection. Training plans and test history are saved on this device.
+- Compare chest and shoulders, lower back and abs, or quads and hamstrings by tracking each exercise against its own baseline. Repeatable differences in progress can inform the next workout or weekly rotation.
 - Mix of bodyweight, dumbbell, barbell, machine and cable movements
 - Primary + secondary muscles shown per exercise, plus a brief cue on correct form
 - Responsive light interface with large studio-style instructional images, orange movement cues and highlighted target muscles

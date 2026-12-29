@@ -194,6 +194,11 @@
     margin-top:auto;padding-top:13px;border-top:1px solid var(--border);
     display:flex;align-items:center;justify-content:space-between;gap:12px;
   }
+  .weight-tracker.paired{display:block}
+  .weight-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+  .weight-pair label{display:block;min-width:0;font-size:12px;color:var(--text-dim)}
+  .weight-pair .weight-control{margin-top:4px}
+  .weight-pair .weight-input{width:100%;min-width:0}
   .weight-label{display:flex;flex-direction:column;gap:2px;min-width:0}
   .weight-label strong{font-size:12.5px;color:var(--text)}
   .weight-label span{font-size:10.5px;color:var(--text-faint)}
@@ -230,6 +235,7 @@
     .ex-grid{grid-template-columns:1fr;gap:18px}.group-header{padding-top:28px}
   }
 </style>
+<link rel="stylesheet" href="training.css?v=training-planner-1">
 </head>
 <body>
 
@@ -251,13 +257,15 @@
   </div>
 </header>
 
+<nav class="wrap training-nav" id="trainingNav" aria-label="App"></nav>
 <main class="wrap" id="app"></main>
 
 <footer>
   <span id="footerText">Personal training reference · not medical advice · always use a weight and range of motion you can control with good form.</span>
 </footer>
 
-<script src="extras.js"></script>
+<script src="extras.js?v=training-planner-1"></script>
+<script src="training.js?v=training-planner-1"></script>
 <script>
 /* ---------------------------------------------------------
    DATA
@@ -302,21 +310,14 @@ const PHOTOS = {
   'Machine Chest Press': 'Machine_Bench_Press.jpg',
   'Pec Deck (Machine Fly)': 'Butterfly.jpg',
   'Cable Crossover': 'Cable_Crossover.jpg',
-  'Dips (Chest-Focused)': 'Dips_-_Chest_Version.jpg',
-  'Incline Barbell Press': 'Barbell_Incline_Bench_Press_-_Medium_Grip.jpg',
-  'Decline Bench Press': 'Decline_Barbell_Bench_Press.jpg',
-  'Decline Push-Up': 'Decline_Push-Up.jpg',
-  'Incline Cable Fly': 'Incline_Cable_Flye.jpg',
   'Chest-Supported Dumbbell Row': 'One-Arm_Dumbbell_Row.jpg',
   'Single-Arm Dumbbell Row': 'One-Arm_Dumbbell_Row.jpg',
   'Lat Pulldown': 'Wide-Grip_Lat_Pulldown.jpg',
   'Seated Cable Row': 'Seated_Cable_Rows.jpg',
   'T-Bar Row': 'Lying_T-Bar_Row.jpg',
   'Deadlift': 'Barbell_Deadlift.jpg',
-  'Barbell Shrug': 'Barbell_Shrug.jpg',
   'Cable Straight-Arm Pulldown': 'Straight-Arm_Pulldown.jpg',
   'Reverse-Grip Lat Pulldown': 'Wide-Grip_Lat_Pulldown.jpg',
-  'Barbell Overhead Press': 'Standing_Military_Press.jpg',
   'Dumbbell Shoulder Press': 'Dumbbell_Shoulder_Press.jpg',
   'Lateral Raise': 'Side_Lateral_Raise.jpg',
   'Front Raise': 'Front_Dumbbell_Raise.jpg',
@@ -340,8 +341,6 @@ const PHOTOS = {
   'EZ-Bar Curl': 'EZ-Bar_Curl.jpg',
   'Cable Triceps Pushdown': 'Triceps_Pushdown.jpg',
   'Lying Triceps Extension (Skull Crusher)': 'EZ-Bar_Skullcrusher.jpg',
-  'Close-Grip Bench Press': 'Close-Grip_Barbell_Bench_Press.jpg',
-  'Dips (Triceps-Focused)': 'Dips_-_Triceps_Version.jpg',
   'Dumbbell Triceps Kickback': 'Tricep_Dumbbell_Kickback.jpg',
   'Diamond Push-Up': 'Pushups.jpg',
   'Rope Overhead Cable Extension': 'Cable_Rope_Overhead_Triceps_Extension.jpg',
@@ -359,7 +358,6 @@ const PHOTOS = {
   'Weighted Sit-Up': 'Weighted_Sit-Ups_-_With_Bands.jpg',
   'Mountain Climbers': 'Mountain_Climbers.jpg',
   'Side Plank': 'Side_Bridge.jpg',
-  'Kneeling Cable Crunch': 'Cable_Crunch.jpg',
   'Dead Bug': 'Dead_Bug.jpg',
   'Barbell Back Squat': 'instructional/Barbell_Squat-targets.webp',
   'Leg Press': 'Leg_Press.jpg',
@@ -373,7 +371,6 @@ const PHOTOS = {
   'Walking Lunge': 'Barbell_Walking_Lunge.jpg',
   'Front Squat': 'Front_Squat_Clean_Grip.jpg',
   'Hack Squat (Machine)': 'Hack_Squat.jpg',
-  'Sissy Squat': 'Weighted_Sissy_Squat.jpg',
   'Barbell Hip Thrust': 'Barbell_Hip_Thrust.jpg',
   'Glute Bridge': 'Butt_Lift_Bridge.jpg',
   'Cable Glute Kickback': 'One-Legged_Cable_Kickback.jpg',
@@ -395,12 +392,10 @@ const PHOTOS = {
   'Wrist Roller': 'Wrist_Roller.jpg',
   'Behind-the-Back Barbell Wrist Curl': 'Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl.jpg',
   'Thigh Abductor': 'Thigh_Abductor.jpg',
-  'Reverse Hyperextension': 'Reverse_Hyperextension.jpg',
   'Smith Machine Stiff-Legged Deadlift': 'Smith_Machine_Stiff-Legged_Deadlift.jpg',
   'Dumbbell Squat To A Bench': 'Dumbbell_Squat_To_A_Bench.jpg',
   'Stiff-Legged Dumbbell Deadlift': 'Stiff-Legged_Dumbbell_Deadlift.jpg',
   'Dumbbell Rear Lunge': 'Dumbbell_Rear_Lunge.jpg',
-  'Good Morning': 'Good_Morning.jpg',
   'Zercher Squats': 'Zercher_Squats.jpg',
   'Cable Deadlifts': 'Cable_Deadlifts.jpg',
   'Superman': 'Superman.jpg',
@@ -428,21 +423,14 @@ const VIDEOS = {
   'Machine Chest Press': 'xUm0BiZCWlQ',
   'Pec Deck (Machine Fly)': '3jYo5cMU3d4',
   'Cable Crossover': 'taI4XduLpTk',
-  'Dips (Chest-Focused)': 'yN6Q1UI_xkE',
-  'Incline Barbell Press': 'SrqOu55lrYU',
-  'Decline Bench Press': 'Pf1nDoqx_1A',
-  'Decline Push-Up': '5QFjmotLfW4',
-  'Incline Cable Fly': 'LGDCjwO-hFg',
   'Single-Arm Dumbbell Row': 'dFzUjzfih7k',
   'Lat Pulldown': 'SALxEARiMkw',
   'Seated Cable Row': 'vwHG9Jfu4sw',
   'T-Bar Row': 'TyLoy3n_a10',
   'Deadlift': 'ZaTM37cfiDs',
   'Leverage High Row': 'nhWPIm0tcTI',
-  'Barbell Shrug': '0Jmi-byV8ns',
   'Cable Straight-Arm Pulldown': '32auHIqgEoM',
   'Reverse-Grip Lat Pulldown': 'bcVzEYmu7YA',
-  'Barbell Overhead Press': 'KP1sYz2VICk',
   'Dumbbell Shoulder Press': '0JfYxMRsUCQ',
   'Lateral Raise': 'pgrWjBfaFe8',
   'Front Raise': 'H6RPefFMfjg',
@@ -466,8 +454,6 @@ const VIDEOS = {
   'EZ-Bar Curl': 'd2r5TCqnR4Y',
   'Cable Triceps Pushdown': '-zLyUAo1gMw',
   'Decline Dumbbell Triceps Extension': 'WOW6zPhqKKI',
-  'Close-Grip Bench Press': 'vEUyEOVn3yM',
-  'Dips (Triceps-Focused)': 'oA8Sxv2WeOs',
   'Dumbbell Triceps Kickback': 'ZO81bExngMI',
   'Diamond Push-Up': 'kGhDnFwMY3E',
   'Rope Overhead Cable Extension': 'Fwl0T1_giQ0',
@@ -484,7 +470,6 @@ const VIDEOS = {
   'Barbell Ab Rollout': 'h2c8V0YCD6c',
   'Mountain Climbers': 'cnyTQDSE884',
   'Side Plank': 'NXr4Fw8q60o',
-  'Kneeling Cable Crunch': 'CDO29I7PCoc',
   'Dead Bug': 'zechBkcIMf0',
   'Barbell Back Squat': 'my0tLDaWyDU',
   'Leg Press': 'nDh_BlnLCGc',
@@ -497,7 +482,6 @@ const VIDEOS = {
   'Front Squat': 'nmUof3vszxM',
   'Hack Squat (Machine)': '0tn5K9NlCfo',
   'Barbell Step Ups': 'PzDbmqL6qo8',
-  'Sissy Squat': 'DOxGMy258rM',
   'Glute Ham Raise': 'c2pWqsHR7FU',
   'Barbell Hip Thrust': '42lU8xsumBo',
   'Glute Bridge': 'Q_Bpj91Yiis',
@@ -510,12 +494,10 @@ const VIDEOS = {
   'Barbell Glute Bridge': '0od5lwWMGV8',
   'Barbell Side Split Squat': 'SGHnCftrZkA',
   'Thigh Abductor': 'OjI5OpV6IWA',
-  'Reverse Hyperextension': '8sTWygXSCfo',
   'Smith Machine Stiff-Legged Deadlift': 'gj59VjPrB0M',
   'Dumbbell Squat To A Bench': 'OTyb4YUDYYY',
   'Stiff-Legged Dumbbell Deadlift': 'YQgs03p3UxE',
   'Dumbbell Rear Lunge': 'RZKXLMxPF_I',
-  'Good Morning': 'f23vXjoG2e8',
   'Zercher Squats': 'Da75bVCfTNo',
   'Cable Deadlifts': 'dmzFNayDw00',
   'Superman': 'J9zXkxUAfUA',
@@ -557,6 +539,7 @@ const UI = {
     noResultsGroup: 'No exercises match this filter/search.',
     maxWeight: 'Max weight',
     maxWeightHint: 'Saved on this device',
+    dumbbellSides: {left:'Left dumbbell', right:'Right dumbbell'},
     maxWeightAria: name => `Maximum weight for ${name} in kilograms`,
     footer: 'Personal training reference · not medical advice · always use a weight and range of motion you can control with good form.',
   },
@@ -573,6 +556,7 @@ const UI = {
     noResultsGroup: 'Geen oefeningen gevonden voor dit filter/deze zoekopdracht.',
     maxWeight: 'Maxgewicht',
     maxWeightHint: 'Bewaard op dit toestel',
+    dumbbellSides: {left:'Linker dumbbell', right:'Rechter dumbbell'},
     maxWeightAria: name => `Maximumgewicht voor ${name} in kilogram`,
     footer: 'Persoonlijke trainingsreferentie · geen medisch advies · gebruik altijd een gewicht en bewegingsbereik dat je met een goede vorm onder controle hebt.',
   },
@@ -601,23 +585,8 @@ const EXERCISES = [
 {name:'Cable Crossover', group:'chest', equipment:'cable', primary:'Chest', secondary:['Shoulders'],
   cue:'Stand slightly forward of the pulleys with a slight forward lean, and cross the cables in front of your hips with a slow, controlled squeeze.',
   icon:{stance:'standing', armL:'across', armR:'across', cableTo:'high', cableJoint:'R', cableBoth:true}},
-{name:'Dips (Chest-Focused)', group:'chest', equipment:'bodyweight', primary:'Lower Chest', secondary:['Triceps','Shoulders'],
-  cue:'Lean your torso forward and let your elbows flare slightly to bias the chest; don’t drop past a 90° elbow bend if your shoulders complain.',
-  icon:{stance:'dipSupport'}},
-{name:'Incline Barbell Press', group:'chest', equipment:'barbell', primary:'Upper Chest', secondary:['Shoulders','Triceps'],
-  cue:'Set the bench to 30–45°, lower the bar to your upper chest, and press up and slightly back without flaring your elbows to 90°.',
-  icon:{stance:'lyingBack', armL:'reachUp', armR:'reachUp', extraBench:true}},
-{name:'Decline Bench Press', group:'chest', equipment:'barbell', primary:'Lower Chest', secondary:['Triceps','Shoulders'],
-  cue:'Lower the bar to your lower chest with elbows tucked slightly more than a flat press, and press up in a straight line without bouncing.',
-  icon:{stance:'lyingBack', armL:'reachUp', armR:'reachUp', extraBench:true}},
-{name:'Decline Push-Up', group:'chest', equipment:'bodyweight', primary:'Upper Chest', secondary:['Shoulders','Triceps','Core'],
-  cue:'Rest your feet on a bench or step, keep your body in a straight line, and lower your chest toward the floor with elbows at about 45°.',
-  icon:{stance:'plank', armL:'pushup', armR:'pushup'}},
-{name:'Incline Cable Fly', group:'chest', equipment:'cable', primary:'Upper Chest', secondary:['Shoulders'],
-  cue:'Set both pulleys low, keep a slight bend in your elbows, and bring your hands up and together in an arc to eye level.',
-  icon:{stance:'standing', armL:'across', armR:'across', cableTo:'low', cableJoint:'R', cableBoth:true}},
 // LATS / TRAPEZIUS / LOWER BACK
-{name:'Chest-Supported Dumbbell Row', group:'trapezius', equipment:'dumbbell', primary:'Mid Traps', secondary:['Lats','Biceps','Rear Delts'],
+{name:'Chest-Supported Dumbbell Row', group:'trapezius', equipment:'dumbbell', primary:'Mid Traps & Lats', secondary:['Biceps','Rear Delts'],
   cue:'Lie chest-down on an incline bench and row both dumbbells toward your hips, keeping your torso supported and shoulders away from your ears.',
   icon:{stance:'lyingProne', armL:'row', armR:'row', extraBench:true}},
 {name:'Single-Arm Dumbbell Row', group:'lats', equipment:'dumbbell', primary:'Lats', secondary:['Biceps','Rear Delts'],
@@ -638,9 +607,6 @@ const EXERCISES = [
 {name:'Leverage High Row', group:'trapezius', equipment:'machine', primary:'Mid & Lower Traps', secondary:['Lats','Biceps'],
   cue:'Keep your chest against the pad and drive your elbows back and up, squeezing your shoulder blades together at the top.',
   icon:{stance:'hinge30', armL:'row', armR:'row'}},
-{name:'Barbell Shrug', group:'trapezius', equipment:'barbell', primary:'Upper Traps', secondary:['Forearms'],
-  cue:'Let the bar hang at arm’s length and shrug your shoulders straight up toward your ears without rolling them or bending your elbows.',
-  icon:{stance:'standing', armL:'down', armR:'down'}},
 {name:'Cable Straight-Arm Pulldown', group:'lats', equipment:'cable', primary:'Lats', secondary:['Triceps'],
   cue:'Keep your arms almost straight and hinge slightly forward, pulling the bar down to your thighs using your lats, not your arms.',
   icon:{stance:'hinge30', armL:'down', armR:'down', cableTo:'high', cableJoint:'mid'}},
@@ -649,9 +615,6 @@ const EXERCISES = [
   icon:{stance:'seated', armL:'pulldown', armR:'pulldown', gearAt:'none'}},
 
 // SHOULDERS
-{name:'Barbell Overhead Press', group:'shoulders', equipment:'barbell', primary:'Front & Side Delts', secondary:['Triceps'],
-  cue:'Brace your core, press the bar straight up while tucking your chin slightly to let it pass, and avoid arching your lower back.',
-  icon:{stance:'standing', armL:'overhead', armR:'overhead'}},
 {name:'Dumbbell Shoulder Press', group:'shoulders', equipment:'dumbbell', primary:'Delts', secondary:['Triceps'],
   cue:'Press the dumbbells up and slightly in until they nearly touch overhead, without flaring your elbows past shoulder height on the way down.',
   icon:{stance:'standing', armL:'overhead', armR:'overhead'}},
@@ -731,12 +694,6 @@ const EXERCISES = [
 {name:'Lying Triceps Extension (Skull Crusher)', group:'triceps', equipment:'barbell', primary:'Triceps', secondary:[],
   cue:'Lower the bar toward your forehead by bending only at the elbow, keeping your upper arms stationary and perpendicular to the floor.',
   icon:{stance:'lyingBack', armL:'overheadExt', armR:'overheadExt', extraBench:true}},
-{name:'Close-Grip Bench Press', group:'triceps', equipment:'barbell', primary:'Triceps', secondary:['Chest'],
-  cue:'Grip just inside shoulder width and keep your elbows tucked close to your body as you press.',
-  icon:{stance:'lyingBack', armL:'reachUp', armR:'reachUp', extraBench:true}},
-{name:'Dips (Triceps-Focused)', group:'triceps', equipment:'bodyweight', primary:'Triceps', secondary:['Chest','Shoulders'],
-  cue:'Keep your torso upright and elbows tucked close to your sides to bias the triceps over the chest.',
-  icon:{stance:'dipSupport'}},
 {name:'Dumbbell Triceps Kickback', group:'triceps', equipment:'dumbbell', primary:'Triceps', secondary:[],
   cue:'Keep your upper arm parallel to the floor and fixed in place, extending only from the elbow.',
   icon:{stance:'hinge60', armL:'down', armR:'extendedBack', gearHands:['R']}},
@@ -792,9 +749,6 @@ const EXERCISES = [
 {name:'Side Plank', group:'abs', equipment:'bodyweight', primary:'Obliques', secondary:['Shoulders','Core'],
   cue:'Stack your feet and prop up on one forearm, keeping your body in a straight line without letting your hips sag toward the floor.',
   icon:{stance:'plank', armL:'plankSupport', armR:'plankSupport'}},
-{name:'Kneeling Cable Crunch', group:'abs', equipment:'cable', primary:'Abs', secondary:['Obliques'],
-  cue:'Kneel below a high pulley, hold the rope by your head, and crunch down by rounding your spine, not by pulling with your arms.',
-  icon:{stance:'kneeling', armL:'behindHead', armR:'behindHead', cableTo:'high', cableJoint:'mid'}},
 {name:'Dead Bug', group:'abs', equipment:'bodyweight', primary:'Core', secondary:['Hip Flexors'],
   cue:'Lower opposite arm and leg toward the floor while keeping your lower back pressed flat against the ground, then reset and switch sides.',
   icon:{stance:'lyingBack', armL:'down', armR:'down'}},
@@ -839,9 +793,6 @@ const EXERCISES = [
 {name:'Barbell Step Ups', group:'legs', equipment:'barbell', primary:'Quads', secondary:['Glutes','Hamstrings'],
   cue:'Rest the bar across your upper back and step up onto a box, driving through the heel of your lead foot without pushing off your trailing leg.',
   icon:{stance:'step', armL:'down', armR:'down', gearAt:'shoulders'}},
-{name:'Sissy Squat', group:'legs', equipment:'bodyweight', primary:'Quads', secondary:[],
-  cue:'Rise onto your toes and lean back from the knees, keeping your hips extended, then lower under control and drive back up.',
-  icon:{stance:'standing', armL:'front', armR:'front'}},
 {name:'Glute Ham Raise', group:'legs', equipment:'machine', primary:'Hamstrings', secondary:['Glutes'],
   cue:'Anchor your feet in the machine pad and lower your torso forward under control, using your hamstrings to pull yourself back up.',
   icon:{stance:'kneeling', armL:'down', armR:'down'}},
@@ -880,9 +831,6 @@ const EXERCISES = [
 {name:'Thigh Abductor', group:'glutes', equipment:'machine', primary:'Glutes (Medius)', secondary:['Hip Abductors'],
   cue:'Sit with your legs together against the pads and push outward against the resistance, pausing briefly at the widest point before returning under control.',
   icon:{stance:'seated', armL:'down', armR:'down', gearAt:'knee-pad'}},
-{name:'Reverse Hyperextension', group:'lower-back', equipment:'machine', primary:'Lower Back', secondary:['Glutes','Hamstrings'],
-  cue:'Lie face down on the machine with your hips at the edge and swing your legs up and back using your glutes, avoiding using momentum to swing higher than you can control.',
-  icon:{stance:'lyingProne', armL:'down', armR:'down', extraBench:true}},
 {name:'Smith Machine Stiff-Legged Deadlift', group:'glutes', equipment:'machine', primary:'Glutes & Hamstrings', secondary:['Lower Back'],
   cue:'Keep a slight knee bend and hinge at the hips, lowering the bar along your shins until you feel a stretch in your hamstrings and glutes, then drive your hips forward.',
   icon:{stance:'hinge60', armL:'down', armR:'down', gearAt:'none'}},
@@ -895,9 +843,6 @@ const EXERCISES = [
 {name:'Dumbbell Rear Lunge', group:'glutes', equipment:'dumbbell', primary:'Glutes', secondary:['Quads','Hamstrings'],
   cue:'Step one leg back into a reverse lunge, lowering your back knee toward the floor while keeping most of your weight through your front heel, then step back to standing.',
   icon:{stance:'split', armL:'down', armR:'down'}},
-{name:'Good Morning', group:'glutes', equipment:'barbell', primary:'Glutes & Hamstrings', secondary:['Lower Back'],
-  cue:'With the bar across your upper back, hinge forward at the hips keeping a flat back and soft knees until your torso nears parallel with the floor, then return to standing.',
-  icon:{stance:'hinge60', armL:'down', armR:'down', gearAt:'shoulders'}},
 {name:'Zercher Squats', group:'glutes', equipment:'barbell', primary:'Glutes & Quads', secondary:['Core'],
   cue:'Cradle the bar in the crooks of your elbows and squat down keeping your torso upright, driving through your glutes to stand back up.',
   icon:{stance:'standing', armL:'row', armR:'row'}},
@@ -973,24 +918,17 @@ const TRANSLATIONS_NL = {
   'Machine Chest Press': {primary:'Borst', secondary:['Triceps'], cue:'Zet de zitting zo dat de handvatten op het midden van je borst uitkomen, en druk naar voren zonder je ellebogen bovenaan hard te vergrendelen.'},
   'Pec Deck (Machine Fly)': {primary:'Borst', secondary:['Schouders'], cue:'Houd een lichte buiging in je ellebogen en span je borst aan om de pads samen te brengen; laat ze niet hard tegen elkaar klappen op het hoogste punt.'},
   'Cable Crossover': {primary:'Borst', secondary:['Schouders'], cue:'Sta iets voor de katrollen met een lichte voorwaartse helling, en kruis de kabels voor je heupen met een trage, gecontroleerde knijpbeweging.'},
-  'Dips (Chest-Focused)': {primary:'Onderste borst', secondary:['Triceps','Schouders'], cue:'Leun je romp naar voren en laat je ellebogen licht uitwaaieren om de borst te accentueren; ga niet dieper dan een hoek van 90° in de elleboog als je schouders protesteren.'},
-  'Incline Barbell Press': {primary:'Bovenste borst', secondary:['Schouders','Triceps'], cue:'Zet de bank op 30–45°, laat de stang zakken tot je bovenste borst, en druk omhoog en licht naar achter zonder je ellebogen tot 90° te laten uitwaaieren.'},
-  'Decline Bench Press': {primary:'Onderste borst', secondary:['Triceps','Schouders'], cue:'Laat de stang zakken tot je onderste borst met ellebogen iets meer ingetrokken dan bij een vlakke press, en druk in een rechte lijn omhoog zonder te stuiteren.'},
-  'Decline Push-Up': {primary:'Bovenste borst', secondary:['Schouders','Triceps','Core'], cue:'Zet je voeten op een bank of opstapje, houd je lichaam in een rechte lijn, en laat je borst richting de vloer zakken met ellebogen op ongeveer 45°.'},
-  'Incline Cable Fly': {primary:'Bovenste borst', secondary:['Schouders'], cue:'Zet beide katrollen laag, houd een lichte buiging in je ellebogen, en breng je handen in een boog omhoog en samen tot ooghoogte.'},
 
-  'Chest-Supported Dumbbell Row': {primary:'Middenste trapezius', secondary:['Lats','Biceps','Achterste schouders'], cue:'Lig met je borst op een schuine bank en roei beide dumbbells richting je heupen, terwijl je romp ondersteund blijft en je schouders laag blijven.'},
+  'Chest-Supported Dumbbell Row': {primary:'Middenste trapezius & lats', secondary:['Biceps','Achterste schouders'], cue:'Lig met je borst op een schuine bank en roei beide dumbbells richting je heupen, terwijl je romp ondersteund blijft en je schouders laag blijven.'},
   'Single-Arm Dumbbell Row': {primary:'Lats', secondary:['Biceps','Achterste schouders'], cue:'Steun jezelf op een bank, houd je rug vlak, en trek de dumbbell naar je heup terwijl je elleboog dicht bij je lichaam blijft.'},
   'Lat Pulldown': {primary:'Lats', secondary:['Biceps'], cue:'Trek de stang naar je bovenste borst door je ellebogen naar beneden te sturen, met een lichte achterwaartse helling — trek niet met momentum.'},
   'Seated Cable Row': {primary:'Middenste trapezius', secondary:['Lats','Biceps'], cue:'Houd je romp rechtop en je rug vlak, roei naar je buik, en laat je schouderbladen volledig naar voren komen bij de rek.'},
   'T-Bar Row': {primary:'Middenste trapezius', secondary:['Lats','Biceps'], cue:'Houd je borst omhoog en je rug vlak, en trek het handvat naar je borstbeen zonder je onderrug te ronden.'},
   'Deadlift': {primary:'Onderrug', secondary:['Bilspieren','Hamstrings','Onderarmen'], cue:'Houd de stang dicht bij je schenen, span je core aan, en duw door je hielen terwijl je je wervelkolom neutraal houdt.'},
   'Leverage High Row': {primary:'Middenste & onderste trapezius', secondary:['Lats','Biceps'], cue:'Houd je borst tegen de pad en trek je ellebogen naar achter en omhoog, en knijp je schouderbladen bovenaan samen.'},
-  'Barbell Shrug': {primary:'Bovenste trapezius', secondary:['Onderarmen'], cue:'Laat de stang op armlengte hangen en trek je schouders recht omhoog richting je oren zonder ze te rollen of je ellebogen te buigen.'},
   'Cable Straight-Arm Pulldown': {primary:'Lats', secondary:['Triceps'], cue:'Houd je armen bijna gestrekt en buig licht voorover, en trek de stang naar je dijen met je lats, niet met je armen.'},
   'Reverse-Grip Lat Pulldown': {primary:'Lats', secondary:['Biceps'], cue:'Neem een ondergreep op schouderbreedte en trek de stang naar je bovenste borst, met je ellebogen dicht bij je romp.'},
 
-  'Barbell Overhead Press': {primary:'Voorste & zijdelingse schouders', secondary:['Triceps'], cue:'Span je core aan, druk de stang recht omhoog terwijl je je kin licht intrekt om hem te laten passeren, en vermijd het hol trekken van je onderrug.'},
   'Dumbbell Shoulder Press': {primary:'Schouders', secondary:['Triceps'], cue:'Druk de dumbbells omhoog en licht naar binnen tot ze elkaar bijna raken boven je hoofd, zonder je ellebogen bij het zakken boven schouderhoogte te laten uitwaaieren.'},
   'Lateral Raise': {primary:'Zijdelingse schouders', secondary:[], cue:'Til de dumbbells met een zachte elleboogbuiging naar de zijkant, alleen tot schouderhoogte, en leid met je ellebogen, niet met je handen.'},
   'Front Raise': {primary:'Voorste schouders', secondary:[], cue:'Til een of beide dumbbells gecontroleerd tot ooghoogte, en vermijd momentum vanuit je heupen.'},
@@ -1018,8 +956,6 @@ const TRANSLATIONS_NL = {
   'Cable Triceps Pushdown': {primary:'Triceps', secondary:[], cue:'Houd je ellebogen vastgepind aan je zij en strek je onderarmen volledig naar beneden zonder je ellebogen te laten uitwaaieren.'},
   'Decline Dumbbell Triceps Extension': {primary:'Triceps (lange kop)', secondary:[], cue:'Laat de dumbbells achter je hoofd zakken op een decline bank met ellebogen naar boven gericht, en strek dan terug naar de startpositie.'},
   'Lying Triceps Extension (Skull Crusher)': {primary:'Triceps', secondary:[], cue:'Laat de stang richting je voorhoofd zakken door alleen in de elleboog te buigen, en houd je bovenarmen stil en loodrecht op de vloer.'},
-  'Close-Grip Bench Press': {primary:'Triceps', secondary:['Borst'], cue:'Grijp net binnen schouderbreedte en houd je ellebogen dicht bij je lichaam terwijl je drukt.'},
-  'Dips (Triceps-Focused)': {primary:'Triceps', secondary:['Borst','Schouders'], cue:'Houd je romp rechtop en je ellebogen dicht bij je zij om de triceps boven de borst te accentueren.'},
   'Dumbbell Triceps Kickback': {primary:'Triceps', secondary:[], cue:'Houd je bovenarm evenwijdig aan de vloer en vast op zijn plaats, en strek alleen vanuit de elleboog.'},
   'Diamond Push-Up': {primary:'Triceps', secondary:['Borst'], cue:'Vorm een diamantvorm met je duimen en wijsvingers onder je borst, en zak met ellebogen dicht bij je lichaam.'},
   'Rope Overhead Cable Extension': {primary:'Triceps (lange kop)', secondary:[], cue:'Sta met je rug naar een lage katrol, houd je ellebogen naar voren gericht dicht bij je hoofd, en strek je onderarmen volledig boven je hoofd.'},
@@ -1039,7 +975,6 @@ const TRANSLATIONS_NL = {
   'Barbell Ab Rollout': {primary:'Core', secondary:['Schouders','Lats'], cue:'Rol geknield met een belaste stang naar voren, houd je heupen ingetrokken en je rug vlak, en ga alleen zo ver als je kunt controleren voor je terugrolt.'},
   'Mountain Climbers': {primary:'Core', secondary:['Heupbuigers','Schouders'], cue:'Houd je heupen op gelijke hoogte in een plankpositie en stuur je knieën snel richting je borst zonder je heupen omhoog te laten komen.'},
   'Side Plank': {primary:'Schuine buikspieren', secondary:['Schouders','Core'], cue:'Stapel je voeten en steun op één onderarm, en houd je lichaam in een rechte lijn zonder je heupen richting de vloer te laten zakken.'},
-  'Kneeling Cable Crunch': {primary:'Buikspieren', secondary:['Schuine buikspieren'], cue:'Kniel onder een hoge katrol, houd het touw bij je hoofd, en crunch naar beneden door je wervelkolom te ronden, niet door met je armen te trekken.'},
   'Dead Bug': {primary:'Core', secondary:['Heupbuigers'], cue:'Laat tegengestelde arm en been richting de vloer zakken terwijl je je onderrug plat tegen de grond gedrukt houdt, herstel dan en wissel van kant.'},
 
   'Barbell Back Squat': {primary:'Quads', secondary:['Bilspieren','Hamstrings','Core'], cue:'Houd je borst omhoog en je knieën in lijn met je tenen, en zak tot je heupen op of onder knieniveau zijn.'},
@@ -1055,7 +990,6 @@ const TRANSLATIONS_NL = {
   'Front Squat': {primary:'Quads', secondary:['Bilspieren','Core'], cue:'Rust de stang op je voorste schouders met hoge ellebogen, en zak met een rechtopstaandere romp dan bij een back squat.'},
   'Hack Squat (Machine)': {primary:'Quads', secondary:['Bilspieren'], cue:'Houd je rug plat tegen de pad en zak tot je dijen ongeveer evenwijdig zijn, en duw door je hele voet om te staan.'},
   'Barbell Step Ups': {primary:'Quads', secondary:['Bilspieren','Hamstrings'], cue:'Rust de stang op je bovenrug en stap op een box, en duw door de hiel van je voorste voet zonder af te zetten met je achterste been.'},
-  'Sissy Squat': {primary:'Quads', secondary:[], cue:'Kom op je tenen en leun naar achter vanuit je knieën, met je heupen gestrekt, en zak dan gecontroleerd voor je weer omhoog duwt.'},
   'Glute Ham Raise': {primary:'Hamstrings', secondary:['Bilspieren'], cue:'Verankeer je voeten in de machinepad en laat je romp gecontroleerd naar voren zakken, en gebruik je hamstrings om jezelf terug omhoog te trekken.'},
 
   'Barbell Hip Thrust': {primary:'Bilspieren', secondary:['Hamstrings'], cue:'Duw door je hielen en span je bilspieren bovenaan hard aan, met je kin ingetrokken en ribben naar beneden.'},
@@ -1069,12 +1003,10 @@ const TRANSLATIONS_NL = {
   'Barbell Glute Bridge': {primary:'Bilspieren', secondary:['Hamstrings'], cue:'Rol de stang tot hij over je heupplooi zit, duw door je hielen, en span je bilspieren bovenaan hard aan zonder je rug hol te trekken.'},
   'Barbell Side Split Squat': {primary:'Bilspieren', secondary:['Quads'], cue:'Met de stang op je rug, stap één voet opzij en zak in die heup terwijl je het andere been gestrekt houdt, en duw dan terug naar het midden.'},
   'Thigh Abductor': {primary:'Bilspieren (medius)', secondary:['Heupabductoren'], cue:'Ga zitten met je benen tegen elkaar tegen de pads en duw naar buiten tegen de weerstand, met een korte pauze op het breedste punt voor je gecontroleerd terugkeert.'},
-  'Reverse Hyperextension': {primary:'Onderrug', secondary:['Bilspieren','Hamstrings'], cue:'Lig op je buik op de machine met je heupen aan de rand, en zwaai je benen omhoog en naar achter met je bilspieren, zonder hoger te zwaaien dan je kunt controleren.'},
   'Smith Machine Stiff-Legged Deadlift': {primary:'Bilspieren & hamstrings', secondary:['Onderrug'], cue:'Houd een lichte kniebuiging en buig in je heupen, en laat de stang langs je schenen zakken tot je een rek voelt in je hamstrings en bilspieren, en duw dan je heupen naar voren.'},
   'Dumbbell Squat To A Bench': {primary:'Bilspieren', secondary:['Quads','Hamstrings'], cue:'Houd dumbbells aan je zij en zak tot je een bank achter je licht aanraakt, en duw dan door je hielen terug omhoog zonder volledig te gaan zitten.'},
   'Stiff-Legged Dumbbell Deadlift': {primary:'Onderrug', secondary:['Hamstrings','Bilspieren'], cue:'Met dumbbells voor je dijen, buig in je heupen terwijl je je benen bijna gestrekt houdt, en zak tot je een diepe rek in je hamstrings voelt, en keer dan terug naar staand.'},
   'Dumbbell Rear Lunge': {primary:'Bilspieren', secondary:['Quads','Hamstrings'], cue:'Stap met één been naar achter in een reverse lunge, en laat je achterste knie richting de vloer zakken met het meeste gewicht door je voorste hiel, en stap dan terug naar staand.'},
-  'Good Morning': {primary:'Bilspieren & hamstrings', secondary:['Onderrug'], cue:'Met de stang op je bovenrug, buig voorover in je heupen met een vlakke rug en zachte knieën tot je romp bijna evenwijdig is aan de vloer, en keer dan terug naar staand.'},
   'Zercher Squats': {primary:'Bilspieren & quads', secondary:['Core'], cue:'Draag de stang in de holtes van je ellebogen en zak met je romp rechtop, en duw door je bilspieren om weer te staan.'},
   'Cable Deadlifts': {primary:'Bilspieren & hamstrings', secondary:['Quads','Onderrug'], cue:'Met de kabel laag voor je bevestigd, buig in je heupen en trek het handvat omhoog door je heupen naar voren te duwen, met een vloeiende, gecontroleerde beweging.'},
   'Superman': {primary:'Onderrug', secondary:['Bilspieren','Hamstrings'], cue:'Lig op je buik met armen gestrekt boven je hoofd, en til tegelijk je armen, borst en benen van de vloer, met een spanning in je bilspieren en onderrug bovenaan.'},
@@ -1099,6 +1031,40 @@ const TRANSLATIONS_NL = {
 };
 
 EXERCISES.push(...EXTRA_EXERCISES);
+
+// Co-primary groups share the same exercise, artwork and saved weight.
+const ADDITIONAL_GROUPS = new Map([
+  ['Chest-Supported Dumbbell Row', ['lats']],
+  ['Barbell Upright Row', ['trapezius']],
+  ['Smith Machine Stiff-Legged Deadlift', ['legs']],
+  ['Zercher Squats', ['legs']],
+  ['Cable Deadlifts', ['legs']],
+]);
+function belongsToGroup(exercise, groupId){
+  return exercise.group === groupId || (ADDITIONAL_GROUPS.get(exercise.name)?.includes(groupId) ?? false);
+}
+
+const EXERCISE_SEARCH_ALIASES = new Map([
+  ['Cable Rope Hammer Curl', 'Cable Hammer Curl'],
+  ['Machine Shoulder Press', 'Shoulder Press Machine'],
+  ['Reverse Pec Deck (Rear Delt Machine Fly)', 'Rear Delt Machine'],
+  ['Behind-the-Neck Lat Pulldown', 'Lat Pull Machine Behind Head Behind The Neck Lat Pulldown'],
+]);
+
+// Equipment tags alone cannot distinguish a pair from a single dumbbell or a plate.
+const TWO_DUMBBELL_EXERCISES = new Set([
+  'Incline Dumbbell Press', 'Dumbbell Flyes', 'Dumbbell Bench Press', 'Decline Dumbbell Chest Press',
+  'Chest-Supported Dumbbell Row', 'Chest-Supported Lat Row', 'Incline Dumbbell Row to Hip',
+  'Dumbbell Gorilla Row', 'Dumbbell Renegade Row', 'Dumbbell Shrug', 'Dumbbell High Pull',
+  'Chest-Supported Dumbbell High Row', 'Dumbbell Seal Row', 'Prone Dumbbell T-Raise', 'Incline Y-Raise',
+  'Dumbbell Shoulder Press', 'Lateral Raise', 'Front Raise', 'Rear Delt Fly', 'Arnold Press',
+  'Alternating Deltoid Raise', 'Dumbbell Upright Row', 'Alternating Dumbbell Curl', 'Hammer Curl',
+  'Incline Dumbbell Curl', 'Zottman Curl', 'Cross-Body Hammer Curl', 'Decline Dumbbell Triceps Extension',
+  'Dumbbell Close-Grip Press', 'Dumbbell Lunge', 'Bulgarian Split Squat', 'Walking Lunge', 'Reverse Lunge',
+  'Dumbbell Step-Up', 'Dumbbell Squat To A Bench', 'Stiff-Legged Dumbbell Deadlift', 'Dumbbell Rear Lunge',
+  'Dumbbell Romanian Deadlift', 'Dumbbell Deadlift', 'Dumbbell Calf Raise', 'Dumbbell Wrist Curl',
+  'Reverse Dumbbell Wrist Curl', 'Wrist Extension on Bench', 'Farmer’s Carry',
+]);
 
 /* ---------------------------------------------------------
    BODY DIAGRAM (simple silhouette, highlighted region)
@@ -1374,7 +1340,7 @@ const savedWeights = (() => {
 })();
 
 function groupById(id){ return GROUPS.find(g => g.id === id); }
-function exerciseCount(id){ return EXERCISES.filter(e => e.group === id).length; }
+function exerciseCount(id){ return EXERCISES.filter(e => belongsToGroup(e, id)).length; }
 
 function t(key, ...args){
   const val = UI[state.lang][key];
@@ -1391,20 +1357,48 @@ function assetSlug(name){
   return name.normalize('NFKD').replace(/[’']/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
 }
 
-function savedWeight(name){
-  const value = savedWeights[name];
+function savedWeight(name, side){
+  const entry = savedWeights[name];
+  const value = side && entry && typeof entry === 'object' ? entry[side] : entry;
   return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? String(value) : '';
 }
 
-function storeWeight(name, rawValue){
-  if(rawValue === ''){
+function storeWeight(name, side, rawValue){
+  const value = rawValue === '' ? null : Number(rawValue);
+  if(value !== null && (!Number.isFinite(value) || value < 0)) return;
+  if(side === 'left' || side === 'right'){
+    const entry = savedWeights[name];
+    const pair = typeof entry === 'number' ? {left:entry, right:entry} : {...entry};
+    pair[side] = value;
+    savedWeights[name] = pair;
+  } else if(value === null){
     delete savedWeights[name];
   } else {
-    const value = Number(rawValue);
-    if(!Number.isFinite(value) || value < 0) return;
     savedWeights[name] = value;
   }
   try { localStorage.setItem(WEIGHT_STORAGE_KEY, JSON.stringify(savedWeights)); } catch(e){}
+}
+
+function weightField(ex, id, side = ''){
+  const label = side ? t('dumbbellSides')[side] : t('maxWeightAria', ex.name);
+  return `<span class="weight-control">
+    <input class="weight-input" id="${id}" data-exercise="${ex.name}" data-side="${side}" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" placeholder="—" value="${savedWeight(ex.name, side)}" aria-label="${label}">
+    <span class="weight-unit">kg</span>
+  </span>`;
+}
+
+function weightTracker(ex){
+  const id = `weight-${assetSlug(ex.name)}`;
+  const heading = `<strong>${t('maxWeight')}</strong><span>${t('maxWeightHint')}</span>`;
+  if(!TWO_DUMBBELL_EXERCISES.has(ex.name)){
+    return `<div class="weight-tracker"><label class="weight-label" for="${id}">${heading}</label>${weightField(ex, id)}</div>`;
+  }
+  return `<div class="weight-tracker paired" role="group" aria-labelledby="${id}">
+    <div class="weight-label" id="${id}">${heading}</div>
+    <div class="weight-pair">${['left','right'].map(side =>
+      `<label>${t('dumbbellSides')[side]}${weightField(ex, `${id}-${side}`, side)}</label>`
+    ).join('')}</div>
+  </div>`;
 }
 
 function eqBadge(eq){
@@ -1413,7 +1407,7 @@ function eqBadge(eq){
 }
 
 function exerciseCard(ex, showGroupTag){
-  const g = groupById(ex.group);
+  const groups = showGroupTag ? GROUPS.filter(group => belongsToGroup(ex, group.id)) : [];
   const secondary = exSecondary(ex).map(s => `<span class="pill secondary">${s}</span>`).join('');
   const iconSpec = Object.assign({equipment: ex.equipment}, ex.icon || {});
   const fallbackPhoto = ex.photo || PHOTOS[ex.name];
@@ -1427,7 +1421,7 @@ function exerciseCard(ex, showGroupTag){
     <div class="ex-body">
       <div class="ex-top">
         <div>
-          ${showGroupTag ? `<div class="group-tag" style="color:${g.color}">${groupName(g)}</div>` : ''}
+          ${groups.length ? `<div class="group-tag" style="color:${groups[0].color}">${groups.map(groupName).join(' · ')}</div>` : ''}
           <div class="ex-name">${ex.name}</div>
         </div>
         ${eqBadge(ex.equipment)}
@@ -1437,16 +1431,7 @@ function exerciseCard(ex, showGroupTag){
         ${secondary}
       </div>
       <div class="cue">${exCue(ex)}</div>
-      <div class="weight-tracker">
-        <label class="weight-label" for="weight-${assetSlug(ex.name)}">
-          <strong>${t('maxWeight')}</strong>
-          <span>${t('maxWeightHint')}</span>
-        </label>
-        <div class="weight-control">
-          <input class="weight-input" id="weight-${assetSlug(ex.name)}" data-exercise="${ex.name}" type="number" min="0" step="0.5" inputmode="decimal" autocomplete="off" placeholder="—" value="${savedWeight(ex.name)}" aria-label="${t('maxWeightAria', ex.name)}">
-          <span class="weight-unit">kg</span>
-        </div>
-      </div>
+      ${weightTracker(ex)}
     </div>
   </div>`;
 }
@@ -1455,7 +1440,8 @@ function matchesFilters(ex){
   if(state.equipment !== 'all' && ex.equipment !== state.equipment) return false;
   if(state.search){
     const q = state.search.toLowerCase();
-    const hay = (ex.name + ' ' + exPrimary(ex) + ' ' + exSecondary(ex).join(' ')).toLowerCase();
+    const alias = EXERCISE_SEARCH_ALIASES.get(ex.name) || '';
+    const hay = [ex.name, alias, exPrimary(ex), ...exSecondary(ex)].join(' ').toLowerCase();
     if(!hay.includes(q)) return false;
   }
   return true;
@@ -1497,6 +1483,15 @@ function setLang(lang){
 function renderApp(){
   const app = document.getElementById('app');
   const backBtn = document.getElementById('backBtn');
+  const trainingPage = ['workout','weekly','strength'].includes(location.hash.slice(1)) ? location.hash.slice(1) : '';
+  Training.navigation(document.getElementById('trainingNav'), trainingPage);
+  document.getElementById('chipRow').hidden = Boolean(trainingPage);
+  document.querySelector('.search-box').hidden = Boolean(trainingPage);
+  if(trainingPage){
+    backBtn.style.display = 'none';
+    Training.render(app, trainingPage);
+    return;
+  }
   backBtn.style.display = state.groupId ? 'inline-block' : 'none';
 
   // Global search (no group selected): flat filtered list across all groups
@@ -1542,7 +1537,7 @@ function renderApp(){
 
   // Group detail view
   const g = groupById(state.groupId);
-  const list = EXERCISES.filter(e => e.group === g.id).filter(matchesFilters);
+  const list = EXERCISES.filter(e => belongsToGroup(e, g.id)).filter(matchesFilters);
   app.innerHTML = `
     <div class="group-header">
       ${anatomyImage(g)}
@@ -1595,7 +1590,8 @@ document.getElementById('langToggle').addEventListener('click', () => {
 
 document.getElementById('app').addEventListener('input', e => {
   if(!e.target.matches('.weight-input')) return;
-  storeWeight(e.target.dataset.exercise, e.target.value);
+  if(e.target.validity.badInput) return;
+  storeWeight(e.target.dataset.exercise, e.target.dataset.side, e.target.value);
 });
 
 /* init */
